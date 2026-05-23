@@ -1,0 +1,84 @@
+"""
+Curso: Fundamentos de Programación - UNAD
+Código: 213022
+Fase 5 - Evaluación Final POA
+Problema 5: Horas trabajadas por un equipo semanalmente
+Autor: Deyllinson Estrada
+Grupo: 213022_207
+Fecha: Mayo 2026
+Descripción: Este programa calcula el total de horas semanales de un equipo
+de 4 recursos y clasifica si hicieron sobretiempo (>40 horas) o no.
+"""
+
+# ------------------------------
+# MÓDULO (FUNCIÓN) REQUERIDO
+# ------------------------------
+def calcular_total_y_clasificar(horas_diarias):
+    """
+    Calcula el total de horas y clasifica la jornada de un recurso.
+    
+    Parámetros:
+    horas_diarias (list): Lista con las horas de Lunes a Viernes.
+    
+    Retorna:
+    tuple: (total_horas, clasificacion)
+    """
+    # Calcular la suma total de horas usando la función sum()
+    total_horas = sum(horas_diarias)
+    
+    # Clasificar según el umbral de 40 horas
+    umbral = 40
+    if total_horas > umbral:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario Estándar"
+    
+    # Retornar ambos valores
+    return total_horas, clasificacion
+
+
+# ------------------------------
+# PROGRAMA PRINCIPAL
+# ------------------------------
+def main():
+    """
+    Función principal que ejecuta la lógica del programa.
+    """
+    print("=== SISTEMA DE CONTROL DE HORAS SEMANALES ===\n")
+    
+    # Crear la matriz: [Nombre, Lunes, Martes, Miércoles, Jueves, Viernes]
+    matriz_recursos = [
+        ["Ana",   8, 8, 8, 8, 8],   # Total: 40 (Horario Estándar)
+        ["Luis",  9, 9, 9, 9, 9],   # Total: 45 (Sobretiempo)
+        ["Marta", 7, 7, 7, 7, 5],   # Total: 33 (Horario Estándar)
+        ["Carlos",9, 8, 9, 9, 10]    # Total: 45 (Sobretiempo)
+    ]
+    
+    # Mostrar el reporte de resultados
+    print("REPORTE DE HORAS SEMANALES POR RECURSO:")
+    print("-" * 50)
+    print(f"{'Recurso':<10} {'Total Horas':<15} {'Clasificación':<20}")
+    print("-" * 50)
+    
+    # Recorrer cada fila de la matriz (cada recurso)
+    for recurso in matriz_recursos:
+        # El nombre está en la primera posición (índice 0)
+        nombre = recurso[0]
+        
+        # Las horas están desde la posición 1 hasta la 5 (Lunes a Viernes)
+        horas_semana = recurso[1:6]  # Esto toma los índices 1,2,3,4,5
+        
+        # Llamar a la función módulo para calcular total y clasificación
+        total, clasificacion = calcular_total_y_clasificar(horas_semana)
+        
+        # Imprimir el resultado formateado
+        print(f"{nombre:<10} {total:<15} {clasificacion:<20}")
+    
+    print("\n" + "=" * 50)
+    print("Fin del proceso. Desarrollado por: Deyllinson Estrada")
+    print("=" * 50)
+
+
+# Punto de entrada del programa
+if __name__ == "__main__":
+    main()
